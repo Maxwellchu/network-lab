@@ -1,0 +1,13 @@
+---
+- name: Test Cisco Router Connectivity
+  hosts: all
+  gather_facts: no
+
+  tasks:
+    - name: Collect IOS interface facts
+      cisco.ios.ios_facts:
+        gather_subset:
+          - interfaces
+
+    - debug:
+        var: ansible_net_interfaces
